@@ -4,7 +4,18 @@ Antigravity 桌面客户端 macOS 简体中文界面。
 
 只支持 **Antigravity 2.41.2**，macOS 13+，Apple Silicon（M 系列芯片）。
 
-## 原理
+## 新人三步
+
+1. 打开 Antigravity，确认是 **2.41.2**，不是就先更新到 2.41.2。
+2. 完全退出 Antigravity（托盘进程也要退干净）。
+3. 下载本仓库，终端里跑：
+   ```bash
+   chmod +x install-antigravity-zh-mac.sh
+   ./install-antigravity-zh-mac.sh
+   ```
+   跑完重新打开 Antigravity，就是中文了。
+
+更新后变回英文，重跑第 3 步。不想用了跑 `./uninstall-antigravity-zh-mac.sh` 恢复英文。
 
 官方中文语言包就打包在客户端里（`language_server` 内嵌的界面资源，
 `i18n/zh-CN.json` 6,957 条，与英文一一对应），只是被服务端下发的
