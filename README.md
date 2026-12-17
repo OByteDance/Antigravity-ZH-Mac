@@ -48,42 +48,7 @@ codesign --force --deep --sign - /Applications/Antigravity.app
 ./uninstall-antigravity-zh-mac.sh
 ```
 
-## 其他版本怎么做
-
-**不要直接改个版本号就跑。**脚本只认 2.41.2，版本不对会直接退出，这是故意的 ——
-每个版本的 `app.asar` 哈希、`main.js` 开关写法、`languageServer.js` 启动参数位置
-都可能不一样，硬跑会把客户端改坏。
-
-要支持 2.41.1 或其他版本，按下面这 5 步做，做完再放开：
-
-1. **拿那个版本的官方安装包**：去 antigravity.google/download 下对应版本的 `.dmg`，
-   装到 Mac 上（或解包出来看），不要用第三方改过的包。
-2. **改脚本里的两个常量**（安装和卸载两个脚本都要改）：
-   - `EXPECTED_VERSION="2.41.2"` → 改成目标版本，例如 `"2.41.1"`
-   - `EXPECTED_ASAR_SHA256="e1544160…bfe63"` → 改成目标版本 `app.asar` 的 SHA-256。
-     取哈希的方法（终端里）：
-     ```bash
-     shasum -a 256 /Applications/Antigravity.app/Contents/Resources/app.asar
-     ```
-3. **验中文包还在不在**：跑下面两条，都通过才继续 ——
-   ```bash
-   /Applications/Antigravity.app/Contents/Resources/bin/language_server --help
-   # 输出里必须有 -locale= 和 -web_bundle_path=
-   strings /Applications/Antigravity.app/Contents/Resources/bin/language_server | grep -c "i18n/zh-CN.json"
-   # 必须是 1 次以上；2.41.2 是 2 次
-   ```
-   注意：2.41.1 的中文包据社区记录是 6,299 条，不是 2.41.2 的 6,957 条，
-   脚本里“条数在 6000–7500 之间”的校验能过，但不要直接拿 6,957 当标准。
-4. **验两个打补丁的锚点还在不在**：抽出来的 `main.js` 里必须有且仅有 1 处 `dRe({enabled:`，
-   `dist/languageServer.js` 里必须有且仅有 1 处 `'--enable_sidecars',` 后面
-   跟 `let spawnCmd = exports.LS_BINARY;`。锚点变了就不能直接用，要改补丁代码。
-5. **先在副本上跑一遍**：把官方包解出来的 `Antigravity.app` 拷一份，
-   用 `ANTIGRAVITY_APP=<副本路径>` 跑安装脚本，确认能装完、能卸载还原，
-   再在真机上跑。不要直接拿真机试新版本。
-
-上面 5 步任何一步不通过，就说明这个版本不能直接用这套脚本，别硬改哈希绕过去。
-
-详细说明见 [INSTALL-MAC.md](INSTALL-MAC.md)，核实记录见 `../REPORT.md`，
+详细说明见 [INSTALL-MAC.md](INSTALL-MAC.md)，
 测试记录见 [TEST-RESULTS.md](TEST-RESULTS.md)。
 
 ## 免责声明
